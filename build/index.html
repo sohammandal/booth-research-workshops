@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Booth Workshops</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;margin:20px}
+input[type=search]{padding:8px 10px;border:1px solid #ccc;border-radius:8px;min-width:260px}
+table{border-collapse:collapse;width:100%}
+th,td{border-bottom:1px solid #eee;padding:8px;vertical-align:top}
+th{text-align:left;position:sticky;top:0;background:#fff}
+small{color:#666}
+</style>
+<h1 style="margin-top:0">Booth Research Workshops</h1>
+<p><small>Built from live pages. Times in America/Chicago.</small></p>
+<p><a href="workshops.json">Download JSON</a> • <a href="workshops.csv">Download CSV</a></p>
+<input id="q" type="search" placeholder="Filter by person, topic, institution, room...">
+<table id="t"><thead><tr>
+<th>Date</th><th>Time</th><th>Topic</th><th>Speaker</th><th>Institution</th><th>Room</th><th>Source</th>
+</tr></thead><tbody></tbody></table>
+<script>
+const rows = [{"workshop_url": "https://www.chicagobooth.edu/faculty/research-workshops/ai-workshop", "season_header": "Autumn 2025", "date_raw": "October 24, 2025", "time_raw": "12-1pm", "room": "C05", "topic": "Stylized Facts about AI and Human Capabilities (with Ali Merali)", "speaker": "Tom Cunningham", "institution": "METR", "start": "2025-10-24T12:00:00-05:00", "end": "2025-10-24T13:00:00-05:00"}, {"workshop_url": "https://www.chicagobooth.edu/faculty/research-workshops/ai-workshop", "season_header": "Autumn 2025", "date_raw": "November 14, 2025", "time_raw": "12-1pm", "room": "C05", "topic": "TBD", "speaker": "Randall Balestriero", "institution": "Brown University", "start": "2025-11-14T12:00:00-06:00", "end": "2025-11-14T13:00:00-06:00"}, {"workshop_url": "https://www.chicagobooth.edu/faculty/research-workshops/ai-workshop", "season_header": "Autumn 2025", "date_raw": "November 21, 2025", "time_raw": "12-1pm", "room": "C04", "topic": "TBD", "speaker": "Weijie Su", "institution": "Wharton", "start": "2025-11-21T12:00:00-06:00", "end": "2025-11-21T13:00:00-06:00"}, {"workshop_url": "https://www.chicagobooth.edu/faculty/research-workshops/ai-workshop", "season_header": "Winter 2026", "date_raw": "January 16, 2026", "time_raw": "12-1pm", "room": "TBD", "topic": "TBD", "speaker": "Hila Chefer", "institution": "Tel Aviv University", "start": "2026-01-16T12:00:00-06:00", "end": "2026-01-16T13:00:00-06:00"}, {"workshop_url": "https://www.chicagobooth.edu/faculty/research-workshops/ai-workshop", "season_header": "Winter 2026", "date_raw": "February 6, 2026", "time_raw": "12-1pm", "room": "TBD", "topic": "TBD", "speaker": "Anton Korinek", "institution": "Univ. of Virginia | Darden", "start": "2026-02-06T12:00:00-06:00", "end": "2026-02-06T13:00:00-06:00"}, {"workshop_url": "https://www.chicagobooth.edu/faculty/research-workshops/ai-workshop", "season_header": "Winter 2026", "date_raw": "February 27, 2026", "time_raw": "12-1pm", "room": "TBD", "topic": "TBD", "speaker": "Isaiah Smith Andrews", "institution": "MIT", "start": "2026-02-27T12:00:00-06:00", "end": "2026-02-27T13:00:00-06:00"}, {"workshop_url": "https://www.chicagobooth.edu/faculty/research-workshops/ai-workshop", "season_header": "Winter 2026", "date_raw": "", "time_raw": "", "room": "", "topic": "", "speaker": "", "institution": "", "start": "2026-10-21T00:00:00-05:00", "end": "2026-10-21T01:00:00-05:00"}, {"workshop_url": "https://www.chicagobooth.edu/research/roman/events/workshops", "season_header": null, "date_raw": "Monday, September 29, 2025", "time_raw": "10:10 - 11:30 a.m.", "room": "Classroom C06", "topic": "Varieties of Belief", "speaker": "Tania Lombrozo", "institution": "Princeton University", "start": "2025-09-29T10:10:00-05:00", "end": "2025-09-29T11:30:00-05:00"}, {"workshop_url": "https://www.chicagobooth.edu/research/roman/events/workshops", "season_header": null, "date_raw": "Monday, October 6, 2025", "time_raw": "10:10 - 11:30 a.m.", "room": "Classroom C06", "topic": "Algorithm-mediated social learning", "speaker": "William Brady", "institution": "Northwestern University", "start": "2025-10-06T10:10:00-05:00", "end": "2025-10-06T11:30:00-05:00"}, {"workshop_url": "https://www.chicagobooth.edu/research/roman/events/workshops", "season_header": null, "date_raw": "Monday, October 20, 2025", "time_raw": "10:10 - 11:30 a.m.", "room": "Classroom C06", "topic": " Social Preferences and Bargaining Failure in Eviction ", "speaker": "Charles Rafkin", "institution": "University of British Columbia", "start": "2025-10-20T10:10:00-05:00", "end": "2025-10-20T11:30:00-05:00"}, {"workshop_url": "https://www.chicagobooth.edu/research/roman/events/workshops", "season_header": null, "date_raw": "Monday, October 27, 2025", "time_raw": "10:10 - 11:30 a.m.", "room": "Classroom C06", "topic": "World War I and the Rise of the Ku Klux Klan (with Sahil Chinoy)", "speaker": "Desmond Ang", "institution": "Harvard University", "start": "2025-10-27T10:10:00-05:00", "end": "2025-10-27T11:30:00-05:00"}, {"workshop_url": "https://www.chicagobooth.edu/research/roman/events/workshops", "season_header": null, "date_raw": "Monday, November 3, 2025", "time_raw": "10:10 - 11:30 a.m.", "room": "Classroom C06", "topic": "*Topic and more details to be announced.", "speaker": "Erica Bailey", "institution": "UC Berkeley", "start": "2025-11-03T10:10:00-06:00", "end": "2025-11-03T11:30:00-06:00"}];
+const tbody = document.querySelector("#t tbody");
+const fmtDate = new Intl.DateTimeFormat(undefined, {weekday:"short", month:"short", day:"numeric", year:"numeric"});
+const fmtTime = new Intl.DateTimeFormat(undefined, {hour:"numeric", minute:"2-digit"});
+rows.sort((a,b)=> (a.start||"").localeCompare(b.start||""));
+function render(){
+  tbody.innerHTML = rows.map(r=>{
+    const d = r.start ? new Date(r.start) : null;
+    const e = r.end ? new Date(r.end) : null;
+    const date = d ? fmtDate.format(d) : (r.date_raw||"");
+    const time = d ? fmtTime.format(d) + (e? " - " + fmtTime.format(e):"") : (r.time_raw||"");
+    const src = r.workshop_url ? `<a href="${r.workshop_url}">link</a>` : "";
+    return `<tr data-text="${[date,time,r.topic||"",r.speaker||"",r.institution||"",r.room||""].join(" ").toLowerCase().replaceAll('"','&quot;')}">
+      <td>${date}</td><td>${time}</td><td>${r.topic||""}</td>
+      <td>${r.speaker||""}</td><td>${r.institution||""}</td><td>${r.room||""}</td><td>${src}</td>
+    </tr>`;
+  }).join("");
+}
+render();
+document.getElementById("q").addEventListener("input", e=>{
+  const needle = e.target.value.toLowerCase();
+  for (const tr of tbody.querySelectorAll("tr")){
+    tr.style.display = tr.getAttribute("data-text").includes(needle) ? "" : "none";
+  }
+});
+</script>
+</html>

@@ -203,6 +203,56 @@ def write_json(rows: List[Dict], path: Path) -> None:
         json.dump(rows, f, ensure_ascii=False, indent=2)
 
 
+def write_index_html(rows: List[Dict], path: Path) -> None:
+    html = f"""<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Booth Workshops</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;margin:20px}}
+input[type=search]{{padding:8px 10px;border:1px solid #ccc;border-radius:8px;min-width:260px}}
+table{{border-collapse:collapse;width:100%}}
+th,td{{border-bottom:1px solid #eee;padding:8px;vertical-align:top}}
+th{{text-align:left;position:sticky;top:0;background:#fff}}
+small{{color:#666}}
+</style>
+<h1 style="margin-top:0">Booth Research Workshops</h1>
+<p><small>Built from live pages. Times in America/Chicago.</small></p>
+<p><a href="workshops.json">Download JSON</a> • <a href="workshops.csv">Download CSV</a></p>
+<input id="q" type="search" placeholder="Filter by person, topic, institution, room...">
+<table id="t"><thead><tr>
+<th>Date</th><th>Time</th><th>Topic</th><th>Speaker</th><th>Institution</th><th>Room</th><th>Source</th>
+</tr></thead><tbody></tbody></table>
+<script>
+const rows = {json.dumps(rows)};
+const tbody = document.querySelector("#t tbody");
+const fmtDate = new Intl.DateTimeFormat(undefined, {{weekday:"short", month:"short", day:"numeric", year:"numeric"}});
+const fmtTime = new Intl.DateTimeFormat(undefined, {{hour:"numeric", minute:"2-digit"}});
+rows.sort((a,b)=> (a.start||"").localeCompare(b.start||""));
+function render(){{
+  tbody.innerHTML = rows.map(r=>{{
+    const d = r.start ? new Date(r.start) : null;
+    const e = r.end ? new Date(r.end) : null;
+    const date = d ? fmtDate.format(d) : (r.date_raw||"");
+    const time = d ? fmtTime.format(d) + (e? " - " + fmtTime.format(e):"") : (r.time_raw||"");
+    const src = r.workshop_url ? `<a href="${{r.workshop_url}}">link</a>` : "";
+    return `<tr data-text="${{[date,time,r.topic||"",r.speaker||"",r.institution||"",r.room||""].join(" ").toLowerCase().replaceAll('"','&quot;')}}">
+      <td>${{date}}</td><td>${{time}}</td><td>${{r.topic||""}}</td>
+      <td>${{r.speaker||""}}</td><td>${{r.institution||""}}</td><td>${{r.room||""}}</td><td>${{src}}</td>
+    </tr>`;
+  }}).join("");
+}}
+render();
+document.getElementById("q").addEventListener("input", e=>{{
+  const needle = e.target.value.toLowerCase();
+  for (const tr of tbody.querySelectorAll("tr")){{
+    tr.style.display = tr.getAttribute("data-text").includes(needle) ? "" : "none";
+  }}
+}});
+</script>
+</html>"""
+    path.write_text(html, encoding="utf-8")
+
+
 # --- main entrypoint ---
 if __name__ == "__main__":
     all_rows = []
@@ -210,6 +260,10 @@ if __name__ == "__main__":
         html = fetch_html(url)
         rows = parse_page_multi(url, html)
         all_rows.extend(rows)
+
     write_csv(all_rows, OUT_DIR / "workshops.csv")
     write_json(all_rows, OUT_DIR / "workshops.json")
+    write_index_html(all_rows, OUT_DIR / "index.html")
+
     print(f"✅ Done. {len(all_rows)} events scraped → {OUT_DIR}")
+
