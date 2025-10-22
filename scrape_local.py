@@ -20,7 +20,7 @@ WORKSHOP_URLS = [
     "https://www.chicagobooth.edu/research/roman/events/workshops",
 ]
 
-OUT_DIR = Path("build")
+OUT_DIR = Path("docs")
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 HEADERS = {"User-Agent": "Booth-RA-Scraper/1.0 (+contact@example.com)"}
 
